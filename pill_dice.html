@@ -17,6 +17,15 @@
     .game { display: block; border: 1px solid #fff; width: 100%; aspect-ratio: 16 / 9; }
     .start { background: #000; color: #fff; font: inherit; font-size: 1.25rem; cursor: pointer; }
     .start:hover { background: #111; }
+    .panel { position: relative; border: 1px solid #fff; padding: 18px 16px 12px; margin-top: 24px; }
+    /* Card titles sit on the top border, like ---[ Title ]--- */
+    .panel h2 { position: absolute; top: -0.75em; left: 12px; margin: 0; padding: 0 4px; background: #000; font-size: 1rem; }
+    .panel h2::before { content: "["; }
+    .panel h2::after { content: "]"; }
+    .panel p { margin: 0 0 12px; }
+    .panel p:last-child { margin-bottom: 0; }
+    table { border-collapse: collapse; }
+    th, td { text-align: left; padding: 2px 16px 2px 0; vertical-align: top; }
   </style>
 </head>
 <body>
@@ -31,6 +40,27 @@
     <!-- The Godot web export lives in the pill_dice_game folder.
          The game only starts downloading after this box is clicked (see the script below). -->
     <button class="game start" id="start">Click to load game</button>
+
+    <section class="panel">
+      <h2>About this game</h2>
+      <!-- Edit the description in your own words -->
+      <p>A first-person take on Liar's Dice, played with colored pills instead of dice at a round table in an old psychiatric ward.
+        Everyone has a hidden handful of pills. On your turn, raise the bid by claiming how many of each color are on the table.
+        After each bid, every other player answers "Seems Legit" or "LIAR!". On a challenge, all the pills are revealed,
+        and whoever was right scores points. The first to reach the target score wins.</p>
+      <p>Watch your sanity. You can spend it on your turn to Peek at an opponent's pill, Re-roll your hand, or Swap hands with someone.
+        Let it run low, though, and your pills start changing color, you may black out and lose your turn, or your answers get forced.</p>
+      <p><strong>Controls</strong><br>Designed for a controller, but the keyboard works too. There is no mouse input.</p>
+      <table>
+        <tr><th>Action</th><th>Keyboard</th><th>Controller</th></tr>
+        <tr><td>Look around / move in menus</td><td>Arrow keys</td><td>Left stick / D-pad</td></tr>
+        <tr><td>Select / confirm</td><td>X</td><td>Cross (A)</td></tr>
+        <tr><td>Back / cancel</td><td>Z</td><td>Circle (B)</td></tr>
+        <tr><td>Answer "Seems Legit"</td><td>A</td><td>Square (X)</td></tr>
+        <tr><td>Answer "LIAR!"</td><td>S</td><td>Triangle (Y)</td></tr>
+        <tr><td>Pause</td><td>Esc</td><td>Options (Start)</td></tr>
+      </table>
+    </section>
   </main>
 
   <script>
